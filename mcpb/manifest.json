@@ -1,0 +1,201 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "zwcad-mcp",
+  "display_name": "ZWCAD MCP",
+  "version": "1.0.0",
+  "description": "Claude에서 ZWCAD 도면을 조회·작성·수정합니다 (ZWCAD 2018/2019+, Windows).",
+  "long_description": "ZWCAD COM(ActiveX) 자동화로 열린 도면을 다룹니다. 도면 요약·문자 검색·블록 속성 정리, 선·원·문자·치수·해치·블록 작성, 이동·복사·회전·대칭 등 수정, 레이어 관리, LISP 실행을 지원합니다. Python 실행 환경이 포함되어 있어 별도 설치가 필요 없습니다.",
+  "author": {
+    "name": "T.S.Jung (Rorze Systems)"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "runtime/python.exe",
+    "mcp_config": {
+      "command": "${__dirname}/runtime/python.exe",
+      "args": [
+        "${__dirname}/server/zwcad_mcp_server.py"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "get_status",
+      "description": "ZWCAD 연결 상태, 버전, 열린 도면 목록, 활성 도면 정보를 반환합니다. 작업 시작 전 먼저 호출하세요."
+    },
+    {
+      "name": "new_drawing",
+      "description": "새 도면을 만듭니다. template에 .dwt 경로를 주면 그 템플릿으로 생성합니다."
+    },
+    {
+      "name": "open_drawing",
+      "description": "DWG/DXF 파일을 엽니다. path는 Windows 절대 경로."
+    },
+    {
+      "name": "activate_drawing",
+      "description": "열려 있는 도면 중 이름(예: 'Drawing1.dwg')으로 활성 도면을 바꿉니다."
+    },
+    {
+      "name": "save_drawing",
+      "description": "활성 도면을 저장합니다. path를 주면 다른 이름으로 저장(.dwg/.dxf)."
+    },
+    {
+      "name": "close_drawing",
+      "description": "활성 도면을 닫습니다. save=True면 저장 후 닫습니다."
+    },
+    {
+      "name": "draw_line",
+      "description": "직선을 그립니다. start/end = [x, y] 또는 [x, y, z]. color는 ACI 색번호(1빨강 2노랑 3초록 4청록 5파랑 6자홍 7흰/검, 256=ByLayer)."
+    },
+    {
+      "name": "draw_polyline",
+      "description": "2D 폴리선(LWPOLYLINE)을 그립니다. points = [[x,y], [x,y], ...]. closed=True면 닫힌 도형."
+    },
+    {
+      "name": "draw_rectangle",
+      "description": "두 대각 꼭짓점으로 사각형(닫힌 폴리선)을 그립니다."
+    },
+    {
+      "name": "draw_circle",
+      "description": "원을 그립니다."
+    },
+    {
+      "name": "draw_arc",
+      "description": "호를 그립니다. 각도는 도(degree), 반시계 방향."
+    },
+    {
+      "name": "draw_ellipse",
+      "description": "타원을 그립니다. major_axis는 중심 기준 장축 끝점 벡터 [dx, dy], ratio는 단축/장축 비(0~1)."
+    },
+    {
+      "name": "draw_point",
+      "description": "점(POINT)을 찍습니다."
+    },
+    {
+      "name": "add_text",
+      "description": "한 줄 문자(TEXT)를 넣습니다. 한글이 깨지면 style에 한글 폰트가 지정된 문자 스타일 이름을 주세요."
+    },
+    {
+      "name": "add_mtext",
+      "description": "여러 줄 문자(MTEXT)를 넣습니다. 줄바꿈은 '\\P'. position은 왼쪽 위 기준."
+    },
+    {
+      "name": "add_dimension",
+      "description": "치수를 넣습니다."
+    },
+    {
+      "name": "add_radial_dimension",
+      "description": "원/호(handle)에 반지름(R) 또는 지름(Ø) 치수를 붙입니다."
+    },
+    {
+      "name": "insert_block",
+      "description": "블록을 삽입합니다. name은 도면 내 블록 이름 또는 .dwg 파일 전체 경로."
+    },
+    {
+      "name": "add_hatch",
+      "description": "닫힌 경계(폴리선/원 등의 핸들 목록)에 해치를 넣습니다. pattern 예: 'SOLID', 'ANSI31', 'ANSI37'."
+    },
+    {
+      "name": "list_entities",
+      "description": "모델 공간(또는 paper_space=True면 현재 배치)의 객체 목록. 수만 개 도면도 빠르게 동작(LISP 필터)."
+    },
+    {
+      "name": "summarize_drawing",
+      "description": "도면 요약: 객체 종류별/레이어별 개수, 도면 범위, 블록별 삽입 개수. 수만 개 도면도 수 초 내 처리(LISP)."
+    },
+    {
+      "name": "get_entity",
+      "description": "핸들로 객체 하나의 상세 정보를 가져옵니다."
+    },
+    {
+      "name": "get_selected_entities",
+      "description": "사용자가 ZWCAD 화면에서 미리 선택해 둔(그립이 켜진) 객체들의 정보를 가져옵니다."
+    },
+    {
+      "name": "find_text",
+      "description": "도면에서 TEXT/MTEXT(및 블록 속성값)에 keyword가 들어간 객체를 찾습니다(대소문자 무시, 한글 가능)."
+    },
+    {
+      "name": "modify_entity",
+      "description": "객체 속성 변경. layer/color/text(문자 내용)/linetype 지정."
+    },
+    {
+      "name": "set_block_attributes",
+      "description": "블록 참조(handle)의 속성값을 바꿉니다. attributes = {'TAG': '새 값'}."
+    },
+    {
+      "name": "transform_entities",
+      "description": "여러 객체를 변환합니다."
+    },
+    {
+      "name": "offset_entity",
+      "description": "선/원/호/폴리선을 distance만큼 간격띄우기(양수/음수로 방향 결정). 새 객체 핸들 반환."
+    },
+    {
+      "name": "delete_entities",
+      "description": "핸들 목록의 객체를 삭제합니다."
+    },
+    {
+      "name": "list_layers",
+      "description": "레이어 목록과 상태(색, 켜짐, 동결, 잠금, 선종류)."
+    },
+    {
+      "name": "set_layer",
+      "description": "레이어를 만들거나(없으면) 속성을 바꿉니다. make_current=True면 현재 레이어로 지정."
+    },
+    {
+      "name": "zoom",
+      "description": "화면 줌. mode: 'extents'(전체), 'all', 'window'(corner1~corner2), 'center'(center, magnify=높이)."
+    },
+    {
+      "name": "regen",
+      "description": "도면 재생성(REGEN)."
+    },
+    {
+      "name": "get_variable",
+      "description": "시스템 변수 값 조회(예: 'INSUNITS', 'LTSCALE', 'DIMSCALE', 'CLAYER')."
+    },
+    {
+      "name": "set_variable",
+      "description": "시스템 변수 값 설정."
+    },
+    {
+      "name": "send_command",
+      "description": "ZWCAD 명령줄에 문자열을 그대로 보냅니다(다른 도구로 안 되는 작업용)."
+    },
+    {
+      "name": "run_lisp",
+      "description": "AutoLISP 식을 실행하고 결과를 문자열로 돌려받습니다. 여러 식은 (progn ...)으로 묶으세요."
+    },
+    {
+      "name": "cancel_command",
+      "description": "ZWCAD에서 실행 중인 명령을 취소합니다(ESC). 명령이 멈춰 있을 때 사용."
+    },
+    {
+      "name": "undo",
+      "description": "최근 작업을 steps번 실행취소합니다."
+    },
+    {
+      "name": "export_pdf",
+      "description": "현재 배치/모델을 PDF로 플롯합니다(설정은 현재 페이지 설정 사용). path는 .pdf 전체 경로."
+    }
+  ],
+  "keywords": [
+    "zwcad",
+    "cad",
+    "dwg",
+    "electrical drawing"
+  ],
+  "license": "Proprietary (internal use)",
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ]
+  }
+}

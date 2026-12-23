@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zwcad": {
+      "command": "C:\\zwcad-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\zwcad-mcp\\zwcad_mcp_server.py"]
+    }
+  }
+}
